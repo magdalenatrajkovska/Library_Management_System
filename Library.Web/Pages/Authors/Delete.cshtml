@@ -1,0 +1,29 @@
+﻿@page "{id:int}"
+@model Library.Web.Pages.Authors.DeleteModel
+
+<h2>Delete Author</h2>
+
+<p>
+    Are you sure you want to delete <strong>@Model.FullName</strong>?
+</p>
+
+@if (Model.HasLoans)
+{
+    <p style="color:red; font-weight:bold;">
+        You can’t delete this author because their books have loans.
+    </p>
+
+    <a asp-page="Index">Back</a>
+}
+else
+{
+    <form method="post">
+        <button type="submit">Delete</button>
+        <a asp-page="Index">Cancel</a>
+    </form>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <p style="color:red">@Model.ErrorMessage</p>
+}

@@ -1,0 +1,26 @@
+﻿@page
+@model Library.Web.Pages.Students.CreateModel
+
+<h1>Create Student</h1>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" style="color:red"></div>
+
+    <div>
+        <label>Student Index</label>
+        <input asp-for="Student.IndexNumber" />
+        <span asp-validation-for="Student.IndexNumber"></span>
+    </div>
+
+    <div>
+        <label>Full Name</label>
+        <input asp-for="Student.FullName" />
+        <span asp-validation-for="Student.FullName"></span>
+    </div>
+
+    <button type="submit">Create</button>
+</form>
+
+<a asp-page="Index">Back</a>

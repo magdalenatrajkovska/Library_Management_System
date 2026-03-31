@@ -1,0 +1,24 @@
+﻿@page "{id:int}"
+@model Library.Web.Pages.Students.DeleteModel
+
+<h2>Delete Student</h2>
+
+<p>
+    Are you sure you want to delete <strong>@Model.FullName</strong>?
+</p>
+
+@if (Model.HasLoans)
+{
+    <p style="color:red; font-weight:bold;">
+        You can’t delete this student because they have loans.
+    </p>
+
+    <a asp-page="Index">Back</a>
+}
+else
+{
+    <form method="post">
+        <button type="submit">Delete</button>
+        <a asp-page="Index">Cancel</a>
+    </form>
+}

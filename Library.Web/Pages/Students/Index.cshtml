@@ -1,0 +1,26 @@
+﻿@page
+@model Library.Web.Pages.Students.IndexModel
+
+<h1>Students</h1>
+
+<a asp-page="Create">Create Student</a>
+
+<table border="1">
+    <tr>
+        <th>Index</th>
+        <th>Full Name</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var student in Model.Students)
+    {
+        <tr>
+            <td>@student.IndexNumber</td>
+            <td>@student.FullName</td>
+            <td>
+                <a asp-page="Details" asp-route-id="@student.Id">Details</a> |
+                <a asp-page="Edit" asp-route-id="@student.Id">Edit</a> |
+                <a asp-page="Delete" asp-route-id="@student.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

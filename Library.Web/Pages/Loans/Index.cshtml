@@ -1,0 +1,36 @@
+﻿@page
+@model Library.Web.Pages.Loans.IndexModel
+
+<h1>Loans</h1>
+
+<a asp-page="Borrow">Borrow Book</a>
+
+<table border="1">
+    <tr>
+        <th>Student</th>
+        <th>Book</th>
+        <th>Borrowed On</th>
+        <th>Due Date</th>
+        <th>Returned On</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var loan in Model.Loans)
+    {
+        <tr>
+            <td>@Model.GetStudentName(loan.StudentId)</td>
+            <td>@Model.GetBookTitle(loan.BookId)</td>
+            <td>@loan.BorrowedOn.ToShortDateString()</td>
+            <td>@loan.DueDate.ToShortDateString()</td>
+            <td>@(loan.ReturnedOn?.ToShortDateString() ?? "Active")</td>
+            <td>
+                <a asp-page="Details" asp-route-id="@loan.Id">Details</a>
+                @if (loan.ReturnedOn == null)
+                {
+                    <text> | </text>
+                    <a asp-page="Return" asp-route-id="@loan.Id">Return</a>
+                }
+            </td>
+        </tr>
+    }
+</table>

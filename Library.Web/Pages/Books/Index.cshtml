@@ -1,0 +1,30 @@
+﻿@page
+@model Library.Web.Pages.Books.IndexModel
+<h1>Books</h1>
+
+<a asp-page="Create">Create Book</a> |
+<a asp-page="CreateFromIsbn">Create From ISBN</a>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Available</th>
+        <th>Actions</th>
+    </tr>
+    @foreach (var book in Model.Books)
+    {
+        <tr>
+            <td class="@(book.AvailableCopies == 0 ? "out-of-stock" : "")">
+                @book.Title
+            </td>
+            <td>@book.AuthorName</td>
+            <td>@book.AvailableCopies / @book.TotalCopies</td>
+            <td>
+                <a asp-page="Details" asp-route-id="@book.Id">Details</a> |
+                <a asp-page="Edit" asp-route-id="@book.Id">Edit</a> |
+                <a asp-page="Delete" asp-route-id="@book.Id">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

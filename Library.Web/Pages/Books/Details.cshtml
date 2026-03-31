@@ -1,0 +1,11 @@
+﻿@page "{id:int}"
+@model Library.Web.Pages.Books.DetailsModel
+
+<h1>Book Details</h1>
+
+<p><strong>Title:</strong> @Model.Book.Title</p>
+<p><strong>Author:</strong> @Model.Book.AuthorName</p>
+<p><strong>ISBN:</strong> @Model.Book.ISBN</p>
+<p><strong>Available:</strong> @Model.Book.AvailableCopies / @Model.Book.TotalCopies</p>
+
+<a asp-page="Index">Back</a>

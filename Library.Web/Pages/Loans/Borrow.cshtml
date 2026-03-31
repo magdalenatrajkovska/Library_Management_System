@@ -1,0 +1,36 @@
+﻿@page
+@model Library.Web.Pages.Loans.BorrowModel
+
+<h1>Borrow Book</h1>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" style="color:red"></div>
+
+    <div>
+        <label>Student</label>
+        <select asp-for="Loan.StudentId">
+            <option value="">-- Select Student --</option>
+            @foreach (var s in Model.Students)
+            {
+                <option value="@s.Id">@s.FullName</option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Book</label>
+        <select asp-for="Loan.BookId">
+            <option value="">-- Select Book --</option>
+            @foreach (var b in Model.Books)
+            {
+                <option value="@b.Id">@b.Title</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit">Borrow</button>
+</form>
+
+<a asp-page="Index">Back</a>

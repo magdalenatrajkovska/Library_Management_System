@@ -1,0 +1,23 @@
+﻿@page
+@model Library.Web.Pages.Authors.EditModel
+
+    <h1>Edit Author</h1>
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+
+        <div>
+            <label>Full Name</label>
+            <input asp-for="Author.FullName" />
+        </div>
+
+        <div>
+            <label>Country</label>
+            <input asp-for="Author.Country" />
+        </div>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <a asp-page="Index">Back</a>
+

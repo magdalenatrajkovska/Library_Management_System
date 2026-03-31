@@ -1,0 +1,27 @@
+﻿@page
+@model Library.Web.Pages.Authors.IndexModel
+
+    <h1>Authors</h1>
+
+    <a asp-page="Create">Create New Author</a>
+
+    <table border="1">
+        <tr>
+            <th>Full Name</th>
+            <th>Country</th>
+            <th>Actions</th>
+        </tr>
+        @foreach (var author in Model.Authors)
+        {
+            <tr>
+                <td>@author.FullName</td>
+                <td>@author.Country</td>
+                <td>
+                    <a asp-page="Details" asp-route-id="@author.Id">Details</a> |
+                    <a asp-page="Edit" asp-route-id="@author.Id">Edit</a> |
+                    <a asp-page="Delete" asp-route-id="@author.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </table>
+

@@ -1,0 +1,12 @@
+﻿@page "{id:int}"
+@model Library.Web.Pages.Loans.DetailsModel
+
+<h1>Loan Details</h1>
+
+<p><strong>Student ID:</strong> @Model.Loan.StudentId</p>
+<p><strong>Book ID:</strong> @Model.Loan.BookId</p>
+<p><strong>Borrowed On:</strong> @Model.Loan.BorrowedOn</p>
+<p><strong>Due Date:</strong> @Model.Loan.DueDate</p>
+<p><strong>Returned On:</strong> @(Model.Loan.ReturnedOn?.ToString() ?? "Active")</p>
+
+<a asp-page="Index">Back</a>

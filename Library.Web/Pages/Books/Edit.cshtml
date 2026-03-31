@@ -1,0 +1,31 @@
+﻿@page
+@model Library.Web.Pages.Books.EditModel
+<h1>Edit Book</h1>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" style="color:red"></div>
+
+    <div>
+        <label>Title</label>
+        <input asp-for="Book.Title" />
+        <span asp-validation-for="Book.Title"></span>
+    </div>
+
+    <div>
+        <label>ISBN</label>
+        <input asp-for="Book.ISBN" />
+        <span asp-validation-for="Book.ISBN"></span>
+    </div>
+
+    <div>
+        <label>Total Copies</label>
+        <input asp-for="Book.TotalCopies" type="number" min="1" />
+        <span asp-validation-for="Book.TotalCopies"></span>
+    </div>
+
+    <button type="submit">Save</button>
+</form>
+
+<a asp-page="Index">Back</a>

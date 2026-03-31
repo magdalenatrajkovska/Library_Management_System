@@ -1,0 +1,26 @@
+﻿@page
+@model Library.Web.Pages.Books.CreateFromIsbnModel
+<h1>Create Book From ISBN</h1>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label>ISBN</label>
+        <input asp-for="ISBN" />
+    </div>
+
+    <div>
+        <label>Total Copies</label>
+        <input asp-for="TotalCopies" type="number" min="1" />
+    </div>
+
+@*     <div>
+        <label>Author Id</label>
+        <input asp-for="AuthorId" type="number" />
+    </div> *@
+
+    <button type="submit">Create From ISBN</button>
+</form>
+
+<a asp-page="Index">Back</a>
